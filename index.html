@@ -2,7 +2,9 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#070d1f" />
   <title>拾光圣诞记忆树 · 龙思怡（莓冷瓜瓜）2004–2026</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23081126'/%3E%3Cpath d='M20 4L23.5 15 35 19.5 23.5 24 20 35.5 16.5 24 5 19.5 16.5 15Z' fill='%23ffda85'/%3E%3C/svg%3E" />
@@ -20,12 +22,15 @@
 * { box-sizing: border-box; }
 html, body {
   margin: 0; padding: 0;
-  width: 100%; height: 100%;
+  width: 100%; height: 100%; height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   background: radial-gradient(circle at 50% 42%, #172348 0%, #0a1228 54%, #050915 100%);
   color: var(--cream);
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -218,8 +223,9 @@ body::after {
 .modal-backdrop { position: absolute; inset: 0; background: rgba(4, 8, 20, 0.8); backdrop-filter: blur(9px); }
 .modal-sheet {
   position: relative;
-  max-height: 90vh;
+  max-height: 88dvh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: 24px;
   border: 1px solid var(--border-hi);
   background: linear-gradient(155deg, rgba(16, 26, 52, 0.96), rgba(9, 14, 30, 0.98));
@@ -406,11 +412,28 @@ body::after {
 }
 
 @media (max-width: 900px) {
-  .topbar { flex-wrap: wrap; padding: 12px 14px; }
+  .topbar {
+    flex-wrap: wrap;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 8px;
+    gap: 8px;
+  }
   .brand small, .hero-caption p { display: none; }
-  .hero-caption { left: 16px; bottom: 92px; }
-  .photo-layout { grid-template-columns: 1fr; }
-  .polaroid-card { max-width: 280px; }
+  .mode-switch, .toolbar {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .mode-switch::-webkit-scrollbar, .toolbar::-webkit-scrollbar { display: none; }
+  .mode-btn, .tool-btn { padding: 6px 10px; font-size: 11.5px; touch-action: manipulation; }
+  .hero-caption { left: 14px; right: 14px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+  .hero-caption h1 { font-size: 20px; }
+  .era-dock { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); max-width: 95vw; }
+  .modal { padding: 12px; }
+  .modal-sheet { padding: 18px; border-radius: 18px; }
+  .photo-layout { grid-template-columns: 1fr; gap: 16px; }
+  .polaroid-card { max-width: 265px; }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
 }
 
 </style>
@@ -631,9 +654,9 @@ window.TREE_DATA = {
     { id: "n33", era: "e_love", src: __TP("photos/n33.jpg"), date: "甜蜜手账", title: "手绘拍立得边框里的生日合影", story: "穿着温柔白色情侣装靠在一起，像一张永不褪色的甜蜜手账。", note: "我们的每一个纪念日都要这么浪漫！" },
     { id: "n34", era: "e_love", src: __TP("photos/n34.jpg"), date: "掌心拍立得", title: "定格进真实相纸的浪漫夜晚", story: "把气球、烛光、美食和我们一起印进小小的拍立得里。", note: "真好，这一晚永远不会褪色。" },
     { id: "n35", era: "e_love", src: __TP("photos/n35.jpg"), date: "粉红爱心", title: "抱着粉色大爱心气球的合影", story: "大大的彩虹生日气球和粉红爱心，把仪式感拉满。", note: "以后的每一个生日和圣诞，我都陪你过！" },
-    { id: "p03", era: "e_love", src: __TP("photos/p03.jpg"), date: "冬夜灯会", title: "穿牛角扣大衣逛华美花灯", story: "华美绚烂的巨型彩灯下，回眸的瞬间充满冬夜浪漫。", note: "冬天之所以浪漫，是因为有灯火、有雪花，更有你。" },
-    { id: "p02", era: "e_love", src: __TP("photos/p02.jpg"), date: "冬夜街头", title: "把半张脸埋进棕色大围巾", story: "寒风里只露出一双亮晶晶的眼睛，可爱到让人心融化。", note: "怕冷的小朋友，今年圣诞有我给你暖手啦。" },
-    { id: "p01", era: "e_love", src: __TP("photos/p01.jpg"), date: "冬夜宫灯", title: "金红灯火前的温暖微笑", story: "满城花灯璀璨，都不及围巾后的龙思怡的笑眼。", note: "2026 圣诞快乐，我最爱的莓冷瓜瓜！✦" }
+    { id: "p03", era: "e_love", src: __TP("photos/p03.jpg"), date: "德阳旧冬", title: "德阳旧冬 · 穿牛角扣大衣逛花灯", story: "当年德阳华美绚烂的巨型彩灯下，回眸的瞬间充满冬夜浪漫。", note: "从德阳旧冬的灯火，一路温暖到我们的 2026 圣诞夜。" },
+    { id: "p02", era: "e_love", src: __TP("photos/p02.jpg"), date: "德阳冬夜", title: "德阳旧冬 · 把半张脸埋进大围巾", story: "当年德阳寒风里只露出一双亮晶晶的眼睛，可爱到让人心融化。", note: "怕冷的小朋友，往后的每个冬天都有我给你暖手啦。" },
+    { id: "p01", era: "e_love", src: __TP("photos/p01.jpg"), date: "旧冬宫灯", title: "德阳旧冬 · 金红花灯前的微笑", story: "记忆里满城花灯璀璨，都不及大围巾后龙思怡的笑眼。", note: "沿着最暖的灯火走进 2026 圣诞夜，圣诞快乐莓冷瓜瓜！✦" }
   ]
 };
 
